@@ -1,0 +1,36 @@
+name: Build ObsidianSMP
+
+on:
+  push:
+    branches: [obsidian-armor-set, main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build plugin jar
+        run: mvn -B package
+
+      - name: Zip resource pack
+        run: cd resourcepack && zip -r ../ObsidianSMP-resourcepack.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ObsidianSMP-plugin
+          path: target/obsidian-smp-1.0.0.jar
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ObsidianSMP-resourcepack
+          path: ObsidianSMP-resourcepack.zip
+          if-no-files-found: error
