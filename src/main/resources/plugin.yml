@@ -1,0 +1,17 @@
+name: ObsidianSMP
+version: 1.0.0
+main: com.openminde.obsidiansmp.ObsidianSMPPlugin
+api-version: '1.21.11'
+description: Obsidian armor set with custom item models.
+author: OpenMinde AI
+
+commands:
+  obsidianarmor:
+    description: Give Obsidian armor pieces.
+    usage: /<command> <helmet|chestplate|leggings|boots|all> [player]
+    permission: obsidiansmp.give
+
+permissions:
+  obsidiansmp.give:
+    description: Allows giving Obsidian armor pieces.
+    default: op

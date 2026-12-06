@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "humanoid": [
+      { "texture": "obsidiansmp:obsidian" }
+    ],
+    "humanoid_leggings": [
+      { "texture": "obsidiansmp:obsidian" }
+    ]
+  }
+}
